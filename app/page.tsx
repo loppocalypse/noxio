@@ -7,6 +7,7 @@ import Footer from '@/app/_components/Footer';
 import Showcase from '@/app/_components/Showcase';
 import Pricing from '@/app/_components/Pricing';
 import Navbar from '@/app/_components/Navbar';
+import Philosophy from '@/app/_components/Philosophy';
 
 import { TextHoverEffect } from "@/components/ui/text-hover-effect";
 import { HyperText } from '@/components/ui/hyper-text';
@@ -27,7 +28,7 @@ export default function App() {
 
     const initScene = () => {
       if (win.UnicornStudio) {
-        // Varsa eski instance'ı temizle
+        // Delete old instance (if exists)
         try { win.UnicornStudio.destroy(); } catch (e) {}
         
         win.UnicornStudio.init().then(() => {
@@ -63,7 +64,7 @@ export default function App() {
   return (
     <div ref={containerRef} className="bg-nox-black text-nox-white antialiased min-h-screen overflow-hidden">
       
-      {/* Kinetik Dekoratif Çizgiler */}
+      {/* Kinetik Çizgiler */}
       <motion.div 
         style={{ y: lineTranslate }}
         className="fixed top-0 left-[8%] w-[1px] h-screen bg-gradient-to-b from-white/10 via-transparent to-transparent z-10 pointer-events-none" 
@@ -75,10 +76,10 @@ export default function App() {
 
       <Navbar />
 
-      {/* Hero Alanı */}
+      {/* Hero */}
       <section className="relative h-screen w-full flex flex-col items-center justify-center overflow-hidden">
         
-        {/* ARKA PLAN CONTAINER */}
+        {/* BG CONTAINER */}
         <motion.div 
           initial={{ opacity: 0 }}
           animate={{ opacity: isLoaded ? 0.6 : 0 }}
@@ -87,7 +88,7 @@ export default function App() {
         >
           <div 
             data-us-project="HADgPBXffTUb142hINWF" 
-            className="w-full h-full scale-[1.2]" // Scale artırıldı (filigranı dışarı iter)
+            className="w-full h-full scale-[1.2]" // Upscale
             style={{ 
               minWidth: '100vw', 
               minHeight: '100vh',
@@ -96,12 +97,12 @@ export default function App() {
             }}
           ></div>
 
-          {/* WATERMARK MASKESİ */}
+          {/* WATERMARK MASK */}
           <div 
             className="absolute bottom-0 left-0 w-full h-[120px] z-[50]" 
             style={{ 
-              backgroundColor: '#020202', // Tam siyah arkaplan
-              boxShadow: '0 -30px 50px 10px #020202' // Üst tarafla yumuşak geçiş
+              backgroundColor: '#020202', // Tam siyah bg
+              boxShadow: '0 -30px 50px 10px #020202' // Üst tarafla smooth effect
             }} 
           />
         </motion.div>
@@ -136,15 +137,16 @@ export default function App() {
           </div>
         </motion.div>
 
-        {/* Scroll yazısının z-index'ini yükselttik */}
+        {/* Scroll Index */}
         <div className="absolute bottom-12 flex flex-col items-center gap-4 opacity-20 z-[60]">
             <div className="w-[1px] h-12 bg-gradient-to-b from-white to-transparent" />
             <span className="text-[8px] tracking-[0.5em] uppercase font-bold">Scroll</span>
         </div>
       </section>      
       <Showcase />
+      <Philosophy />
 
-      {/* Teknik Protokoller */}
+      {/*
       <section className="py-40 px-8 bg-nox-black">
         <div className="max-w-3xl mx-auto space-y-px bg-white/5">
             {[
@@ -168,6 +170,7 @@ export default function App() {
             ))}
         </div>
       </section>
+      */}
       <Pricing />
       <Footer />
     </div>
