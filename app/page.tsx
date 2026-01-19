@@ -5,7 +5,8 @@ import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
 import { ArrowUpRight, Cpu, UnfoldHorizontal, Plus } from 'lucide-react';
 import Footer from '@/app/_components/Footer';
 import Showcase from '@/app/_components/Showcase';
-import Pricing from '@/app/_components/Pricing'
+import Pricing from '@/app/_components/Pricing';
+import Navbar from '@/app/_components/Navbar';
 
 import { TextHoverEffect } from "@/components/ui/text-hover-effect";
 import { HyperText } from '@/components/ui/hyper-text';
@@ -60,7 +61,7 @@ export default function App() {
   }, []);
 
   return (
-    <div ref={containerRef} className="bg-nox-black text-nox-white antialiased min-h-screen">
+    <div ref={containerRef} className="bg-nox-black text-nox-white antialiased min-h-screen overflow-hidden">
       
       {/* Kinetik Dekoratif Çizgiler */}
       <motion.div 
@@ -72,23 +73,7 @@ export default function App() {
         className="fixed top-0 right-[8%] w-[1px] h-screen bg-gradient-to-b from-white/10 via-transparent to-transparent z-10 pointer-events-none" 
       />
 
-      {/* Navigasyon */}
-      <nav className="fixed top-0 w-full z-[100] px-8 py-10 flex justify-between items-center mix-blend-difference">
-        <div className="flex flex-col gap-0.5">
-          <span className="text-[14px] font-bold tracking-[0.5em] uppercase leading-none">Noxio</span>
-          <span className="text-[7px] tracking-[0.7em] uppercase opacity-30">Automation Atelier</span>
-        </div>
-        
-        <div className="flex gap-12 items-center">
-          <div className="hidden md:flex gap-10 text-[8px] font-bold tracking-[0.4em] uppercase opacity-40">
-            <a href="#" className="hover:opacity-100 transition-opacity underline-offset-4 hover:underline">Collective</a>
-            <a href="#" className="hover:opacity-100 transition-opacity underline-offset-4 hover:underline">Archive</a>
-          </div>
-          <button className="bg-white text-black px-6 py-2 rounded-full text-[9px] font-bold uppercase tracking-widest hover:scale-105 transition-transform">
-            Inquiry
-          </button>
-        </div>
-      </nav>
+      <Navbar />
 
       {/* Hero Alanı */}
       <section className="relative h-screen w-full flex flex-col items-center justify-center overflow-hidden">
@@ -163,10 +148,12 @@ export default function App() {
       <section className="py-40 px-8 bg-nox-black">
         <div className="max-w-3xl mx-auto space-y-px bg-white/5">
             {[
-              { name: "Core Engine", val: "active" },
-              { name: "Sync Node", val: "0.4ms" },
-              { name: "Privacy Layer", val: "enc-v3" },
-              { name: "Visual Aura", val: "minimal" }
+              { name: "Node Engineering", val: "Custom-JS" },
+              { name: "Neural Logic", val: "GPT-4o/Claude-3" },
+              { name: "Legacy Bridge", val: "SQL-Sync" },
+              { name: "Security Layer", val: "Self-Hosted" },
+              { name: "Execution", val: "0.1ms Latency" },
+              { name: "Reliability", val: "99.9% Uptime" }
             ].map((item, i) => (
               <motion.div 
                 key={i}
