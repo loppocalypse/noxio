@@ -6,47 +6,47 @@ import { GlowingEffect } from "@/components/ui/glowing-effect";
 
 export default function Showcase() {
   return (
-    <section className="relative px-8 md:px-20 py-32 z-20 border-t border-white/5 bg-nox-black">
+    <section className="relative px-5 sm:px-8 md:px-20 py-20 md:py-32 z-20 border-t border-white/5 bg-nox-black cv-auto">
       <div className="max-w-[1500px] mx-auto">
-        <div className="mb-20 space-y-4">
-          <span className="text-[10px] font-bold opacity-30 uppercase tracking-[0.8em]">Core_Systems</span>
-          <h2 className="text-4xl font-light tracking-tighter uppercase">Technological <i className="serif-italic opacity-40 lowercase">framework</i></h2>
+        <div className="mb-12 md:mb-20 space-y-3 md:space-y-4">
+          <span className="font-mono text-[10px] font-bold opacity-40 uppercase tracking-[0.5em] sm:tracking-[0.6em] block">Core_Artifacts</span>
+          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight uppercase leading-tight">Additive Manufacturing <i className="serif-italic opacity-60 lowercase font-normal text-4xl sm:text-5xl md:text-6xl">Framework</i></h2>
         </div>
 
         <ul className="grid grid-cols-1 grid-rows-none gap-4 md:grid-cols-12 md:grid-rows-3 lg:gap-4 xl:max-h-[38rem] xl:grid-rows-2">
           <GridItem
             area="md:[grid-area:1/1/2/7] xl:[grid-area:1/1/2/5]"
             icon={<UnfoldHorizontal className="h-4 w-4 text-white/70" />}
-            title="Custom Node Architecture"
-            description="We don't just use standard tools. We build custom n8n nodes and JavaScript logic to solve your most specific business hurdles."
+            title="Bespoke PC Architecture"
+            description="We don't produce generic plastic. We engineer custom SFF/ITX chassis mods, structural GPU anti-sag monoliths, and high-airflow fan grilles with sub-millimeter precision."
           />
 
           <GridItem
             area="md:[grid-area:1/7/2/13] xl:[grid-area:2/1/3/5]"
             icon={<Settings className="h-4 w-4 text-white/70" />}
-            title="Legacy-to-Cloud Sync"
-            description="We bridge the gap between your old-school databases and modern SaaS tools using n8n’s powerful orchestration."
+            title="Automotive Restoration & Trim"
+            description="We bridge the gap between classic automotive heritage and modern polymer science using UV-resistant, heat-proof ASA and carbon-reinforced filaments."
           />
 
           <GridItem
             area="md:[grid-area:2/1/3/7] xl:[grid-area:1/5/3/8]"
             icon={<Cpu className="h-4 w-4 text-white/70" />}
-            title="Autonomous AI Agents"
-            description="We integrate LLMs (OpenAI/Anthropic) directly into your n8n workflows to handle smart data processing and decision making."
+            title="Cyber-Wearable Artifacts"
+            description="Limited-edition, sculptural masks and wearable props integrated with El-Wire neon optics and matte carbon finishes. Designed for collectors and digital creators."
           />
 
           <GridItem
             area="md:[grid-area:2/7/3/13] xl:[grid-area:1/8/2/13]"
             icon={<Sparkles className="h-4 w-4 text-white/70" />}
-            title="Infrastructure Setup"
-            description="We handle the heavy lifting: Secure self-hosted n8n deployments or cloud scaling tailored to your data volume."
+            title="Monolithic Interior Objects"
+            description="Parametric desk setups, geometric lighting diffusers, and self-watering architectural planters finished with zero-layer-line matte precision."
           />
 
           <GridItem
             area="md:[grid-area:3/1/4/13] xl:[grid-area:2/8/3/13]"
             icon={<Search className="h-4 w-4 text-white/70" />}
-            title="Workflow Auditing"
-            description="We analyze your existing manual mess and re-engineer it into a streamlined, error-free automation roadmap."
+            title="On-Demand CAD & Mesh Lab"
+            description="From raw Blender geometry to physical reality. We turn bespoke 3D concepts into small-batch production runs with industrial-grade tolerances."
           />
         </ul>
       </div>
@@ -78,10 +78,10 @@ const GridItem = ({ area, icon, title, description }: GridItemProps) => {
               {icon}
             </div>
             <div className="space-y-3">
-              <h3 className="font-audiowide text-xl tracking-tight text-white uppercase">
+              <h3 className="font-display text-xl font-semibold tracking-tight text-white uppercase">
                 {title}
               </h3>
-              <p className="font-sans text-sm text-neutral-400 leading-relaxed italic">
+              <p className="font-sans text-sm text-neutral-400 leading-relaxed">
                 {description}
               </p>
             </div>

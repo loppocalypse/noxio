@@ -1,24 +1,34 @@
-@import url('https://fonts.googleapis.com/css2?family=Audiowide&family=JetBrains+Mono:wght@300;700&family=Playfair+Display:ital@1&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-  /* Font Tanımları */
-  --font-audiowide: "Audiowide", sans-serif;
-  --font-jetbrains: "JetBrains Mono", monospace;
-  --font-playfair: "Playfair Display", serif;
+  /* Swiss Brutalist Couture Font Stack */
+  --font-display: var(--font-syne), "Syne", sans-serif;
+  --font-audiowide: var(--font-syne), "Syne", sans-serif;
+  --font-sans: var(--font-inter), "Inter", sans-serif;
+  --font-mono: var(--font-ibm-mono), "IBM Plex Mono", monospace;
+  --font-jetbrains: var(--font-ibm-mono), "IBM Plex Mono", monospace;
+  --font-serif: var(--font-instrument-serif), "Instrument Serif", serif;
+  --font-playfair: var(--font-instrument-serif), "Instrument Serif", serif;
 
   /* Renk Tanımları */
   --color-nox-black: #020202;
   --color-nox-white: #f0f0f0;
 }
 
+html {
+  background-color: #020202;
+  color: #f0f0f0;
+}
+
 body {
-  font-family: var(--font-jetbrains);
+  font-family: var(--font-sans);
   margin: 0;
   overflow-x: hidden;
+  background-color: #020202;
+  color: #f0f0f0;
 }
 
 /* Kaydırma Çubuğu Gizleme */
@@ -43,17 +53,25 @@ a[href*="unicorn.studio"] {
   z-index: -9999 !important;
 }
 
-/* Canvas'ın container'ı tam kaplamasını sağla */
-canvas {
+/* Unicorn Studio Canvas'ının container'ı tam kaplamasını sağla */
+[data-us-project] canvas {
   width: 100% !important;
   height: 100% !important;
   object-fit: cover;
 }
 
-/* Yardımcı Sınıf */
+/* Skip off-screen layout & paint work without changing visual quality */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+
+/* Editorial Couture Italic Accent (Instrument Serif) */
 .serif-italic {
-  font-family: var(--font-playfair);
+  font-family: var(--font-serif);
   font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0.01em;
 }
 
 /* Eğer filigran canvas içinde bir linkse onu tamamen uçurur */

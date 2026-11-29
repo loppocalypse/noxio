@@ -1,7 +1,7 @@
 "use client";
 import { cn } from "@/lib/utils";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import React, { useMemo, useRef } from "react";
+import React, { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 
 export const CanvasRevealEffect = ({
@@ -11,17 +11,16 @@ export const CanvasRevealEffect = ({
   containerClassName,
   dotSize,
   showGradient = true,
+  active = true,
 }: {
-  /**
-   * 0.1 - slower
-   * 1.0 - faster
-   */
   animationSpeed?: number;
   opacities?: number[];
   colors?: number[][];
   containerClassName?: string;
   dotSize?: number;
   showGradient?: boolean;
+  /** When false, pauses WebGL frameloop ("demand") so GPU usage drops to 0 without destroying the context */
+  active?: boolean;
 }) => {
   return (
     <div className={cn("h-full relative bg-white w-full", containerClassName)}>
@@ -39,6 +38,7 @@ export const CanvasRevealEffect = ({
               opacity *= clamp((1.0 - step(intro_offset + 0.1, u_time * animation_speed_factor)) * 1.25, 1.0, 1.25);
             `}
           center={["x", "y"]}
+          active={active}
         />
       </div>
       {showGradient && (
@@ -55,6 +55,7 @@ interface DotMatrixProps {
   dotSize?: number;
   shader?: string;
   center?: ("x" | "y")[];
+  active?: boolean;
 }
 
 const DotMatrix: React.FC<DotMatrixProps> = ({
@@ -64,6 +65,7 @@ const DotMatrix: React.FC<DotMatrixProps> = ({
   dotSize = 2,
   shader = "",
   center = ["x", "y"],
+  active = true,
 }) => {
   const uniforms = React.useMemo(() => {
     let colorsArray = [
@@ -118,9 +120,8 @@ const DotMatrix: React.FC<DotMatrixProps> = ({
     };
   }, [colors, opacities, totalSize, dotSize]);
 
-  return (
-    <Shader
-      source={`
+  const source = useMemo(
+    () => `
         precision mediump float;
         in vec2 fragCoord;
 
@@ -140,16 +141,14 @@ const DotMatrix: React.FC<DotMatrixProps> = ({
         }
         void main() {
             vec2 st = fragCoord.xy;
-            ${
-              center.includes("x")
-                ? "st.x -= abs(floor((mod(u_resolution.x, u_total_size) - u_dot_size) * 0.5));"
-                : ""
-            }
-            ${
-              center.includes("y")
-                ? "st.y -= abs(floor((mod(u_resolution.y, u_total_size) - u_dot_size) * 0.5));"
-                : ""
-            }
+            ${center.includes("x")
+          ? "st.x -= abs(floor((mod(u_resolution.x, u_total_size) - u_dot_size) * 0.5));"
+          : ""
+        }
+            ${center.includes("y")
+          ? "st.y -= abs(floor((mod(u_resolution.y, u_total_size) - u_dot_size) * 0.5));"
+          : ""
+        }
       float opacity = step(0.0, st.x);
       opacity *= step(0.0, st.y);
 
@@ -168,9 +167,16 @@ const DotMatrix: React.FC<DotMatrixProps> = ({
 
       fragColor = vec4(color, opacity);
       fragColor.rgb *= fragColor.a;
-        }`}
+        }`,
+    [center, shader]
+  );
+
+  return (
+    <Shader
+      source={source}
       uniforms={uniforms}
       maxFps={60}
+      active={active}
     />
   );
 };
@@ -181,46 +187,36 @@ type Uniforms = {
     type: string;
   };
 };
+
 const ShaderMaterial = ({
   source,
   uniforms,
   maxFps = 60,
+  active = true,
 }: {
   source: string;
-  hovered?: boolean;
+  active?: boolean;
   maxFps?: number;
   uniforms: Uniforms;
 }) => {
-  const { size } = useThree();
-  const ref = useRef<THREE.Mesh>(null!);
-  let lastFrameTime = 0;
+  const { size, invalidate } = useThree();
+  const ref = useRef<THREE.Mesh>(null);
+  const lastFrameTimeRef = useRef(0);
+  const elapsedRef = useRef(0);
 
-  useFrame(({ clock }) => {
-    if (!ref.current) return;
-    const timestamp = clock.getElapsedTime();
-    if (timestamp - lastFrameTime < 1 / maxFps) {
-      return;
-    }
-    lastFrameTime = timestamp;
-
-    const material: any = ref.current.material;
-    const timeLocation = material.uniforms.u_time;
-    timeLocation.value = timestamp;
-  });
-
-  const getUniforms = () => {
-    const preparedUniforms: any = {};
+  // Build ShaderMaterial ONCE (not on every resize) and properly dispose on unmount
+  const material = useMemo(() => {
+    const preparedUniforms: Record<string, { value: unknown; type?: string }> = {};
 
     for (const uniformName in uniforms) {
-      const uniform: any = uniforms[uniformName];
-
+      const uniform = uniforms[uniformName];
       switch (uniform.type) {
         case "uniform1f":
           preparedUniforms[uniformName] = { value: uniform.value, type: "1f" };
           break;
         case "uniform3f":
           preparedUniforms[uniformName] = {
-            value: new THREE.Vector3().fromArray(uniform.value),
+            value: new THREE.Vector3().fromArray(uniform.value as number[]),
             type: "3f",
           };
           break;
@@ -229,7 +225,7 @@ const ShaderMaterial = ({
           break;
         case "uniform3fv":
           preparedUniforms[uniformName] = {
-            value: uniform.value.map((v: number[]) =>
+            value: (uniform.value as number[][]).map((v) =>
               new THREE.Vector3().fromArray(v)
             ),
             type: "3fv",
@@ -237,12 +233,9 @@ const ShaderMaterial = ({
           break;
         case "uniform2f":
           preparedUniforms[uniformName] = {
-            value: new THREE.Vector2().fromArray(uniform.value),
+            value: new THREE.Vector2().fromArray(uniform.value as number[]),
             type: "2f",
           };
-          break;
-        default:
-          console.error(`Invalid uniform type for '${uniformName}'.`);
           break;
       }
     }
@@ -250,13 +243,9 @@ const ShaderMaterial = ({
     preparedUniforms["u_time"] = { value: 0, type: "1f" };
     preparedUniforms["u_resolution"] = {
       value: new THREE.Vector2(size.width * 2, size.height * 2),
-    }; // Initialize u_resolution
-    return preparedUniforms;
-  };
+    };
 
-  // Shader material
-  const material = useMemo(() => {
-    const materialObject = new THREE.ShaderMaterial({
+    return new THREE.ShaderMaterial({
       vertexShader: `
       precision mediump float;
       in vec2 coordinates;
@@ -271,38 +260,84 @@ const ShaderMaterial = ({
       }
       `,
       fragmentShader: source,
-      uniforms: getUniforms(),
+      uniforms: preparedUniforms,
       glslVersion: THREE.GLSL3,
       blending: THREE.CustomBlending,
       blendSrc: THREE.SrcAlphaFactor,
       blendDst: THREE.OneFactor,
     });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [source, uniforms]);
 
-    return materialObject;
-  }, [size.width, size.height, source]);
+  // Update u_resolution in-place without recompiling shader
+  useEffect(() => {
+    const res = material.uniforms.u_resolution?.value as THREE.Vector2 | undefined;
+    if (res) {
+      res.set(size.width * 2, size.height * 2);
+      invalidate();
+    }
+  }, [size.width, size.height, material, invalidate]);
+
+  // Reset intro wave timer cleanly when hover activates
+  useEffect(() => {
+    if (active) {
+      elapsedRef.current = 0;
+      lastFrameTimeRef.current = 0;
+      material.uniforms.u_time.value = 0;
+      invalidate();
+    }
+  }, [active, material, invalidate]);
+
+  // Dispose GPU shader program on unmount
+  useEffect(() => {
+    return () => {
+      material.dispose();
+    };
+  }, [material]);
+
+  useFrame((_, delta) => {
+    if (!active || !ref.current) return;
+    elapsedRef.current += Math.min(delta, 0.05);
+    if (elapsedRef.current - lastFrameTimeRef.current < 1 / maxFps) {
+      return;
+    }
+    lastFrameTimeRef.current = elapsedRef.current;
+    material.uniforms.u_time.value = elapsedRef.current;
+  });
 
   return (
-    <mesh ref={ref as any}>
+    <mesh ref={ref}>
       <planeGeometry args={[2, 2]} />
       <primitive object={material} attach="material" />
     </mesh>
   );
 };
 
-const Shader: React.FC<ShaderProps> = ({ source, uniforms, maxFps = 60 }) => {
+interface ShaderProps {
+  source: string;
+  uniforms: Uniforms;
+  maxFps?: number;
+  active?: boolean;
+}
+
+const Shader: React.FC<ShaderProps> = ({
+  source,
+  uniforms,
+  maxFps = 60,
+  active = true,
+}) => {
   return (
-    <Canvas className="absolute inset-0  h-full w-full">
-      <ShaderMaterial source={source} uniforms={uniforms} maxFps={maxFps} />
+    <Canvas
+      className="absolute inset-0 h-full w-full"
+      frameloop={active ? "always" : "demand"}
+      gl={{ powerPreference: "high-performance", antialias: false, depth: false, stencil: false }}
+    >
+      <ShaderMaterial
+        source={source}
+        uniforms={uniforms}
+        maxFps={maxFps}
+        active={active}
+      />
     </Canvas>
   );
 };
-interface ShaderProps {
-  source: string;
-  uniforms: {
-    [key: string]: {
-      value: number[] | number[][] | number;
-      type: string;
-    };
-  };
-  maxFps?: number;
-}

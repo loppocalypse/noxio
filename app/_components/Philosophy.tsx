@@ -11,12 +11,12 @@ interface Protocol {
 }
 
 const protocols: Protocol[] = [
-  { name: "Node Engineering", val: "Bespoke-JS", desc: "Developing custom runtime environments and private nodes for non-standard API logic." },
-  { name: "Neural Integration", val: "LLM-Orch", desc: "Injecting cognitive decision-making layers using Claude 3.5 and GPT-4o into workflows." },
-  { name: "Data Sovereignty", val: "Secure-V3", desc: "Privacy-first deployments on dedicated bare-metal or private cloud." },
-  { name: "Legacy Bridge", val: "Sync-Layer", desc: "Real-time synchronization between on-premise legacy databases and cloud ecosystems." },
-  { name: "Execution Precision", val: "0.1ms", desc: "Refactoring manual processes into fault-tolerant, high-performance digital workflows." },
-  { name: "Scalability Matrix", val: "Elastic", desc: "Infrastructure that horizontally scales alongside your transaction volume automatically." }
+  { name: "PARAMETRIC MESH", val: "Blender-3D", desc: "Algorithmic geometry and watertight surface meshes engineered for additive manufacturing." },
+  { name: "POLYMER MATRIX", val: "ASA / PA-CF", desc: "Industrial-grade composite filaments, UV-stable polymers, and carbon-reinforced structures." },
+  { name: "LAYER PRECISION", val: "0.08mm-Tol", desc: "Micro-stepper core-XY extrusion delivering ultra-fine layer heights and structural density." },
+  { name: "THERMAL SHIELD", val: "105°C-Rated", desc: "Chamber-tempered polymers engineered for high-temperature automotive bays and compute environments." },
+  { name: "OPTIC INTEGRATION", val: "Neon-LED", desc: "Seamless internal routing and geometric diffusers engineered for El-Wire neon optics." },
+  { name: "BATCH PRODUCTION", val: "Zero-Stock", desc: "On-demand digital fabrication lines turning bespoke 3D concepts into lean production runs." }
 ];
 
 export default function ProfessionalContent() {
@@ -27,23 +27,23 @@ export default function ProfessionalContent() {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
   return (
-    <div className="bg-nox-black text-nox-white overflow-hidden">
+    <div className="bg-nox-black text-nox-white overflow-hidden cv-auto">
       
       {/* PHILOSOPHY SECTION */}
-      <section ref={philosophyRef} className="py-24 md:py-60 px-6 md:px-8 border-y border-white/5">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-24 items-start">
+      <section ref={philosophyRef} className="py-20 md:py-52 px-5 sm:px-6 md:px-8 border-y border-white/5">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-24 items-start">
           
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             animate={isPhilosophyInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
           >
-            <h2 className="text-5xl md:text-8xl font-extralight tracking-tighter leading-[0.95] italic uppercase">
+            <h2 className="font-display text-4xl sm:text-5xl md:text-8xl font-semibold tracking-tight leading-[0.95] uppercase">
               The <br /> 
               <motion.span 
                 animate={isPhilosophyInView ? { color: ["#ffffff33", "#ffffff"] } : {}}
                 transition={{ delay: 0.5, duration: 2 }}
-                className="text-white/20"
+                className="serif-italic font-normal lowercase text-5xl sm:text-6xl md:text-9xl text-white/20"
               >
                 Architecture
               </motion.span> <br /> 
@@ -64,13 +64,13 @@ export default function ProfessionalContent() {
             className="flex flex-col gap-8 md:gap-10"
           >
             <p className="text-xl md:text-3xl font-light text-white/80 leading-snug tracking-tight">
-              Automation is not just about tools. It is the <span className="text-white font-normal">elimination of friction</span>. 
-              We architect the invisible engines for high-growth enterprises.
+              Physical design is not just about form. It is the <span className="text-white font-normal">elimination of mass produced mediocrity</span>. 
+              We architect tactile, brutalist hardware for high-performance setups and modern spaces.
             </p>
             
             <div className="space-y-4 md:space-y-6 text-sm md:text-base text-white/40 leading-relaxed font-light max-w-lg italic">
               <p>
-                We believe the most sophisticated systems operate unnoticed. By merging n8n with custom-coded logic, we create digital ecosystems that don&apos;t just process data—they understand it.
+                We believe the most sophisticated objects merge digital geometry with industrial durability. By combining parametric 3D modeling with multi-material core-XY fabrication, we create physical artifacts that don&apos;t just occupy space—they define it.
               </p>
             </div>
           </motion.div>
@@ -98,10 +98,18 @@ export default function ProfessionalContent() {
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                onClick={() => setActiveIndex(activeIndex === i ? null : i)} // Mobilde tıklandığında aç/kapat
-                onMouseEnter={() => setActiveIndex(i)} // Desktopta hover desteği
-                onMouseLeave={() => setActiveIndex(null)}
-                className={`group flex flex-col py-8 md:py-12 transition-all duration-700 px-5 md:px-8 cursor-pointer border-b border-white/5 
+                onClick={() => setActiveIndex(activeIndex === i ? null : i)}
+                onMouseEnter={() => {
+                  if (typeof window !== "undefined" && window.matchMedia("(hover: hover)").matches) {
+                    setActiveIndex(i);
+                  }
+                }}
+                onMouseLeave={() => {
+                  if (typeof window !== "undefined" && window.matchMedia("(hover: hover)").matches) {
+                    setActiveIndex(null);
+                  }
+                }}
+                className={`group flex flex-col py-6 sm:py-8 md:py-12 transition-colors duration-300 px-4 sm:px-5 md:px-8 cursor-pointer border-b border-white/5 
                   ${activeIndex === i ? 'bg-white text-black' : 'bg-[#020202] text-white'}`}
               >
                 <div className="flex justify-between items-center gap-4">
