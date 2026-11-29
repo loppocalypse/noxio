@@ -57,7 +57,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-24 pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-4 text-[10px] font-bold tracking-[0.4em] uppercase text-white/40 max-w-[1500px] mx-auto relative z-50">
-          <span>Washington DC / Paris</span>
+          <span>France / Paris</span>
           <span>Noxio Space © 2026 All Rights Reserved</span>
         </div>
       </CardSpotlight>
