@@ -1,0 +1,35 @@
+{
+  "orders": [
+    {
+      "orderRef": "NX-557205",
+      "createdAt": "2026-11-29T21:35:39.303Z",
+      "paymentStatus": "demo_paid",
+      "fulfillmentStatus": "queued",
+      "shippingMethod": "standard",
+      "subtotal": 30,
+      "shipping": 12,
+      "total": 42,
+      "currency": "eur",
+      "customer": {
+        "email": "erenaslan1782@gmail.com",
+        "fullName": "Eren Aslan",
+        "address": "8 Place Charles de Gaulle",
+        "city": "Saint-Gratien",
+        "postalCode": "95210",
+        "country": "Germany"
+      },
+      "items": [
+        {
+          "slug": "custom-console-cupholder",
+          "name": "Custom Center-Console Cupholder Insert",
+          "material": "PETG-CF",
+          "colorway": "OEM Satin Black",
+          "quantity": 1,
+          "unitPrice": 30
+        }
+      ],
+      "trackingNumber": ""
+    }
+  ],
+  "commissions": []
+}

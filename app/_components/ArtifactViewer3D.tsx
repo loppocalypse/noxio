@@ -178,6 +178,85 @@ function ProceduralArtifact({
           </mesh>
         </group>
       )}
+
+      {meshType === "engine" && (
+        <group>
+          {/* Engine Block */}
+          <mesh position={[0, -0.1, 0]}>
+            <boxGeometry args={[1.65, 0.85, 0.95]} />
+            <meshStandardMaterial {...mainMatProps} />
+          </mesh>
+          {/* Valve Cover */}
+          <mesh position={[0, 0.45, 0]}>
+            <boxGeometry args={[1.55, 0.25, 0.72]} />
+            <meshStandardMaterial {...accentMatProps} />
+          </mesh>
+          {/* Inline-6 Intake Runners */}
+          {[-0.55, -0.33, -0.11, 0.11, 0.33, 0.55].map((x, idx) => (
+            <mesh key={idx} position={[x, 0.32, 0.52]} rotation={[0.45, 0, 0]}>
+              <cylinderGeometry args={[0.07, 0.07, 0.55, 12]} />
+              <meshStandardMaterial {...mainMatProps} />
+            </mesh>
+          ))}
+          {/* Turbo Snail */}
+          <mesh position={[0.35, 0.12, -0.68]} rotation={[0, Math.PI / 2, 0]}>
+            <torusGeometry args={[0.28, 0.12, 16, 32]} />
+            <meshStandardMaterial {...accentMatProps} />
+          </mesh>
+        </group>
+      )}
+
+      {meshType === "tactical" && (
+        <group>
+          {/* Main Receiver Shroud */}
+          <mesh position={[0, 0.1, 0]}>
+            <boxGeometry args={[2.35, 0.52, 0.44]} />
+            <meshStandardMaterial {...mainMatProps} />
+          </mesh>
+          {/* Top Picatinny Rail */}
+          <mesh position={[0, 0.41, 0]}>
+            <boxGeometry args={[2.1, 0.1, 0.22]} />
+            <meshStandardMaterial {...accentMatProps} />
+          </mesh>
+          {/* Ergonomic Grip / Stock Support */}
+          <mesh position={[-0.78, -0.45, 0]} rotation={[0, 0, 0.22]}>
+            <boxGeometry args={[0.38, 0.75, 0.32]} />
+            <meshStandardMaterial {...mainMatProps} />
+          </mesh>
+          {/* M-LOK Side Accents */}
+          {[-0.4, 0.1, 0.6].map((x, idx) => (
+            <mesh key={idx} position={[x, 0.1, 0.24]}>
+              <boxGeometry args={[0.32, 0.12, 0.04]} />
+              <meshStandardMaterial {...accentMatProps} />
+            </mesh>
+          ))}
+        </group>
+      )}
+
+      {meshType === "bust" && (
+        <group>
+          {/* Plinth Pedestal */}
+          <mesh position={[0, -0.95, 0]}>
+            <cylinderGeometry args={[0.68, 0.82, 0.38, 8]} />
+            <meshStandardMaterial {...accentMatProps} />
+          </mesh>
+          {/* Sculpted Shoulders */}
+          <mesh position={[0, -0.35, 0]}>
+            <cylinderGeometry args={[0.52, 0.85, 0.82, 10]} />
+            <meshStandardMaterial {...mainMatProps} flatShading />
+          </mesh>
+          {/* Head / Helm Sculpt */}
+          <mesh position={[0, 0.45, 0.05]}>
+            <dodecahedronGeometry args={[0.58, 1]} />
+            <meshStandardMaterial {...mainMatProps} flatShading />
+          </mesh>
+          {/* Halo / Cyber Collar */}
+          <mesh position={[0, 0.12, -0.18]} rotation={[0.45, 0, 0]}>
+            <torusGeometry args={[0.65, 0.05, 12, 32]} />
+            <meshStandardMaterial {...accentMatProps} />
+          </mesh>
+        </group>
+      )}
     </group>
   );
 }
@@ -258,11 +337,10 @@ export default function ArtifactViewer3D({
             e.stopPropagation();
             setWireframe((w) => !w);
           }}
-          className={`px-3 py-1.5 text-[10px] uppercase tracking-[0.25em] border transition-colors cursor-pointer ${
-            wireframe
-              ? "bg-white text-black border-white"
-              : "bg-black/70 text-white/70 border-white/15 hover:border-white/40 hover:text-white"
-          }`}
+          className={`px-3 py-1.5 text-[10px] uppercase tracking-[0.25em] border transition-colors cursor-pointer ${wireframe
+            ? "bg-white text-black border-white"
+            : "bg-black/70 text-white/70 border-white/15 hover:border-white/40 hover:text-white"
+            }`}
         >
           {wireframe ? "Solid_Mesh" : "Wireframe"}
         </button>

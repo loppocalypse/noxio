@@ -68,20 +68,20 @@ export default function Pricing() {
       <div className="flex flex-col lg:flex-row items-center justify-center w-full gap-6 md:gap-8 mx-auto px-5 sm:px-8 max-w-[1400px]">
         {/* SERIES_01 */}
         <Card
-          title="Desk & PC Modules"
+          title="PC & Interior Modules"
           price1Label="Starting From"
-          price1Value="€24"
+          price1Value="€18"
           price2Label="Lead Time"
           price2Value="48h Dispatch"
-          description="Architectural accessories for modern workspaces and custom rigs."
+          description="Fast-turnaround PC modding hardware and geometric self-watering planters."
           features={[
-            "Custom GPU Sag Monoliths & Fan Grilles",
-            "Parametric Self-Watering Planters",
-            "Matte PLA & PETG Industrial Finish",
+            "GPU Vertical Braces & Custom Fan Grilles",
+            "Self-Watering Smart Planters (Matte / Wood)",
+            "Automotive Tuning Gauge Pods & Mounts",
           ]}
           badge="Series_01"
           buttonText="Explore_Series"
-          href="/drops?category=pc-desk"
+          href="/drops?category=pc-modding"
           prewarm={prewarmStage >= 1}
           containerClassName="bg-zinc-900"
           colors={ZINC_COLORS}
@@ -89,21 +89,21 @@ export default function Pricing() {
 
         {/* SERIES_02 */}
         <Card
-          title="Wearable & Automotive"
+          title="SLA Resin & Tactical"
           price1Label="Starting From"
-          price1Value="€65"
+          price1Value="€55"
           price2Label="Edition"
-          price2Value="Numbered Drops"
-          description="High-impact visual masks and heat-resistant automotive trim."
+          price2Value="Raw Kit / Airbrushed"
+          description="12K SLA engine models, collector busts, LED masks & PA-CF airsoft kits."
           features={[
-            "LED / El-Wire Integrated Cyber Masks",
-            "Classic Car Restoration & Tuning Parts",
-            "UV & Heat Resistant ASA / Carbon Nylon",
-            "Custom Fitment & Colorways Available",
+            "2JZ / RB26 / V8 Scale Engine Miniatures",
+            "Limited SLA Anime & Gaming Busts",
+            "LED / El-Wire RP Heist Cyber Masks",
+            "PA-CF Tactical Airsoft Polymer Kits",
           ]}
           badge="Series_02"
           buttonText="Acquire_Artifact"
-          href="/drops?category=wearable"
+          href="/drops?category=miniatures"
           prewarm={prewarmStage >= 2}
           containerClassName="bg-blue-900"
           colors={BLUE_COLORS}
@@ -111,17 +111,17 @@ export default function Pricing() {
 
         {/* BESPOKE */}
         <Card
-          title="Custom Fabrication Lab"
+          title="Custom ITX & CAD Lab"
           price1Label="Project Base"
-          price1Value="Custom"
+          price1Value="€185+"
           price2Label="Production"
           price2Value="B2B / 1-of-1"
-          description="On-demand 3D modeling and small-batch manufacturing for brands & builders."
+          description="Scratch-built ITX PC cases, classic car restoration & on-demand fabrication."
           features={[
-            "Full Custom ITX Case & Hardware Mods",
-            "From Scratch Blender / CAD Modeling",
-            "NFC-Embedded Branded Merch & Stands",
-            "White-Glove Prototyping & Worldwide Shipping",
+            "Full Custom ITX Cases (Large-Format FDM)",
+            "Rare Classic Car Interior Trim & Gears (ASA)",
+            "From Scratch Blender / CAD Engineering",
+            "Hand-Painted Pro Finish & Worldwide Courier",
           ]}
           badge="Bespoke"
           buttonText="Initialize_Commission"

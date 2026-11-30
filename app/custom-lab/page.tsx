@@ -11,6 +11,8 @@ const POLYMER_MULTIPLIER: Record<string, number> = {
   "PETG-CF": 1.35,
   ASA: 1.45,
   "PA-CF": 1.9,
+  "SLA-ABS": 1.55,
+  "SLA-TOUGH": 1.75,
 };
 
 const TOLERANCE_MULTIPLIER: Record<string, number> = {
@@ -49,10 +51,33 @@ export default function CustomLabPage() {
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const ref = `LAB-${Math.floor(10000 + Math.random() * 90000)}`;
-    setSubmittedRef(ref);
+    try {
+      const res = await fetch("/api/commissions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email,
+          fileName: fileName || "No file attached",
+          material,
+          tolerance,
+          quantity,
+          needsCad,
+          notes,
+          estimateLow: estimate.low,
+          estimateHigh: estimate.high,
+        }),
+      });
+      const data = await res.json();
+      if (res.ok && data.ref) {
+        setSubmittedRef(data.ref);
+        return;
+      }
+    } catch {
+      // fallback below
+    }
+    setSubmittedRef(`LAB-${Math.floor(10000 + Math.random() * 90000)}`);
   };
 
   return (

@@ -204,14 +204,15 @@ export default function CartDrawer() {
                   </div>
                 </div>
 
-                <button
-                  onClick={handleCheckout}
-                  className="w-full py-4 bg-white text-black text-[11px] font-bold uppercase tracking-[0.35em] hover:bg-neutral-200 transition-colors cursor-pointer"
+                <Link
+                  href="/checkout"
+                  onClick={handleClose}
+                  className="font-mono block w-full py-4 text-center bg-white text-black text-[11px] font-bold uppercase tracking-[0.35em] hover:bg-neutral-200 transition-colors cursor-pointer"
                 >
-                  Reserve & Checkout
-                </button>
-                <p className="text-[10px] text-center text-white/40 tracking-wider">
-                  Demo checkout — ready to connect Stripe Checkout / Shopify Storefront API.
+                  Proceed to Checkout
+                </Link>
+                <p className="font-mono text-[10px] text-center text-white/40 tracking-wider">
+                  Encrypted Stripe checkout · Cards, Apple Pay &amp; Google Pay.
                 </p>
               </div>
             )}

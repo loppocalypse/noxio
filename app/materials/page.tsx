@@ -31,25 +31,25 @@ export default function MaterialsPage() {
         </div>
 
         {/* Selector Tabs */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
           {MATERIAL_SPECS.map((mat) => (
             <button
               key={mat.code}
               onClick={() => setSelectedCode(mat.code)}
-              className={`p-5 border text-left transition-all cursor-pointer ${
+              className={`p-4 sm:p-5 border text-left transition-all cursor-pointer ${
                 selectedCode === mat.code
                   ? "border-white bg-white text-black"
                   : "border-white/15 bg-[#060606] text-white hover:border-white/40"
               }`}
             >
               <span
-                className={`text-[10px] uppercase tracking-[0.35em] block mb-2 ${
+                className={`font-mono text-[10px] uppercase tracking-[0.25em] block mb-2 ${
                   selectedCode === mat.code ? "text-black/60" : "text-white/45"
                 }`}
               >
-                {mat.thermalRating} Rated
+                {mat.process} · {mat.thermalRating}
               </span>
-              <span className="font-audiowide text-lg uppercase tracking-tight block">
+              <span className="font-display text-base sm:text-lg font-semibold uppercase tracking-tight block">
                 {mat.code}
               </span>
             </button>
