@@ -32,7 +32,7 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  title: "NOXIO — Cyber-Industrial 3D Printed Hardware Lab & Marketplace",
+  title: "B-RAN — Cyber-Industrial 3D Printed Hardware Lab & Marketplace",
   description:
     "Bespoke PC Architecture, Automotive Trim, Wearable Artifacts & On-Demand Additive Manufacturing Lab.",
 };

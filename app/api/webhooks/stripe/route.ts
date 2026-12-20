@@ -34,7 +34,7 @@ export async function POST(req: NextRequest) {
       const pi = event.data.object as Stripe.PaymentIntent;
       markOrderPaidByPaymentIntent(pi.id, "paid");
       console.log(
-        `[NOXIO Order Paid] ${pi.metadata.orderRef ?? pi.id} — €${(pi.amount / 100).toFixed(2)}`
+        `[B-RAN Order Paid] ${pi.metadata.orderRef ?? pi.id} — €${(pi.amount / 100).toFixed(2)}`
       );
       break;
     }
@@ -42,7 +42,7 @@ export async function POST(req: NextRequest) {
       const pi = event.data.object as Stripe.PaymentIntent;
       markOrderPaidByPaymentIntent(pi.id, "failed");
       console.warn(
-        `[NOXIO Payment Failed] ${pi.metadata.orderRef ?? pi.id}: ${pi.last_payment_error?.message}`
+        `[B-RAN Payment Failed] ${pi.metadata.orderRef ?? pi.id}: ${pi.last_payment_error?.message}`
       );
       break;
     }

@@ -42,6 +42,7 @@ export interface Product {
   editionRemaining?: number;
   shortDesc: string;
   longDesc: string;
+  image?: string;
   meshType:
     | "monolith"
     | "grille"

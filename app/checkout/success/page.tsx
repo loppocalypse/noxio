@@ -67,7 +67,7 @@ function CheckoutSuccessContent() {
             Order {orderRef}
           </h1>
           <p className="text-sm text-white/65 max-w-lg mx-auto leading-relaxed">
-            Your fabrication slot is logged in the NOXIO production queue.
+            Your fabrication slot is logged in the B-RAN production queue.
             {liveTotal ? ` Total: €${liveTotal}.` : ""} Bookmark this page to follow live
             production progress.
           </p>

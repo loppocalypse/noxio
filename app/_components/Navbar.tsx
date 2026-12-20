@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence, useScroll } from "framer-motion";
 import { ShoppingBag } from "lucide-react";
@@ -49,19 +48,12 @@ const Navbar = () => {
           {/* LOGO */}
           <Link
             href="/"
-            aria-label="NOXIO Home"
+            aria-label="B-RAN Home"
             className="flex items-center group cursor-pointer py-1 shrink-0"
           >
-            <div className="relative h-10 sm:h-12 flex items-center">
-              <Image
-                src="/Noxio_Wordmark.png"
-                alt="NOXIO Design & Hardware Lab"
-                width={300}
-                height={150}
-                priority
-                className="h-8 sm:h-10 md:h-11 w-auto object-contain opacity-95 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500 drop-shadow-[0_0_15px_rgba(255,255,255,0.25)]"
-              />
-            </div>
+            <span className="font-display text-lg sm:text-xl font-bold tracking-[0.28em] uppercase text-white/95 group-hover:text-white transition-colors">
+              B-RAN
+            </span>
           </Link>
 
           {/* CENTER LINKS — Always accessible on desktop, compact when scrolled */}
@@ -77,8 +69,8 @@ const Navbar = () => {
                 <Link
                   key={link.name}
                   href={link.href}
-                  className={`relative font-mono text-[10px] font-medium tracking-[0.28em] uppercase transition-all duration-300 group ${
-                    isActive ? "text-white" : "text-white/55 hover:text-white"
+                  className={`relative font-mono text-[11px] font-medium tracking-[0.26em] uppercase transition-all duration-300 group ${
+                    isActive ? "text-white" : "text-white/70 hover:text-white"
                   }`}
                 >
                   {link.name}
@@ -177,14 +169,14 @@ const Navbar = () => {
                 initial={{ y: 20, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ delay: 0.3 }}
-                className="mt-auto pb-8 pt-6 border-t border-white/10 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.25em] text-white/45"
+                className="mt-auto pb-8 pt-6 border-t border-white/10 flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.22em] text-white/65"
               >
-                <span>Washington DC / Paris</span>
+                <span>France / Paris</span>
                 <a
                   href="https://www.instagram.com/noxiospace?igsh=MW5tNmE4bHd2dDJmcw=="
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-white/75 hover:text-white transition-colors"
+                  className="text-white/85 hover:text-white transition-colors"
                 >
                   Instagram ↗
                 </a>

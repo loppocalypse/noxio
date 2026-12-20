@@ -14,7 +14,7 @@ export default function Footer() {
               href="/"
               className="font-display text-2xl font-bold tracking-[0.35em] uppercase text-white block"
             >
-              Noxio
+              B-RAN
             </Link>
             <p className="max-w-xs text-xs leading-relaxed text-white/55">
               The Future of Physical Fabrication, where digital geometry and tactile function
@@ -40,6 +40,22 @@ export default function Footer() {
             </div>
 
             <div className="flex flex-col gap-3.5 text-[11px] font-bold uppercase tracking-widest text-white">
+              <span className="text-white/40 mb-1">Legal</span>
+              <Link href="/legal#shipping-returns" className="text-white/80 hover:text-white transition-colors">
+                Shipping &amp; Returns
+              </Link>
+              <Link href="/legal#cgv" className="text-white/80 hover:text-white transition-colors">
+                Terms / CGV
+              </Link>
+              <Link href="/legal#mentions-legales" className="text-white/80 hover:text-white transition-colors">
+                Mentions Légales
+              </Link>
+              <Link href="/legal#privacy" className="text-white/80 hover:text-white transition-colors">
+                Privacy &amp; GDPR
+              </Link>
+            </div>
+
+            <div className="flex flex-col gap-3.5 text-[11px] font-bold uppercase tracking-widest text-white">
               <span className="text-white/40 mb-1">Social</span>
               <a
                 href="https://www.instagram.com/noxiospace?igsh=MW5tNmE4bHd2dDJmcw=="
@@ -57,8 +73,8 @@ export default function Footer() {
         </div>
 
         <div className="mt-24 pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-4 text-[10px] font-bold tracking-[0.4em] uppercase text-white/40 max-w-[1500px] mx-auto relative z-50">
-          <span>France / Paris</span>
-          <span>Noxio Space © 2026 All Rights Reserved</span>
+          <span>Paris / France</span>
+          <span>B-RAN © 2026 All Rights Reserved</span>
         </div>
       </CardSpotlight>
     </footer>

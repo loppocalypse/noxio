@@ -9,8 +9,8 @@ export default function Showcase() {
     <section className="relative px-5 sm:px-8 md:px-20 py-20 md:py-32 z-20 border-t border-white/5 bg-nox-black cv-auto">
       <div className="max-w-[1500px] mx-auto">
         <div className="mb-12 md:mb-20 space-y-3 md:space-y-4">
-          <span className="font-mono text-[10px] font-bold opacity-40 uppercase tracking-[0.5em] sm:tracking-[0.6em] block">Core_Artifacts</span>
-          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight uppercase leading-tight">Additive Manufacturing <i className="serif-italic opacity-60 lowercase font-normal text-4xl sm:text-5xl md:text-6xl">Framework</i></h2>
+          <span className="font-mono text-[11px] font-bold text-white/65 uppercase tracking-[0.5em] sm:tracking-[0.6em] block">Core_Artifacts</span>
+          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight uppercase leading-tight">Additive Manufacturing <i className="serif-italic text-white/75 lowercase font-normal text-4xl sm:text-5xl md:text-6xl">Framework</i></h2>
         </div>
 
         <ul className="grid grid-cols-1 grid-rows-none gap-4 md:grid-cols-12 md:grid-rows-3 lg:gap-4 xl:max-h-[38rem] xl:grid-rows-2">

@@ -21,6 +21,8 @@
 html {
   background-color: #020202;
   color: #f0f0f0;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.24) #050505;
 }
 
 body {
@@ -31,9 +33,22 @@ body {
   color: #f0f0f0;
 }
 
-/* Kaydırma Çubuğu Gizleme */
+/* Minimal 4px Cyber-Industrial Scrollbar */
 ::-webkit-scrollbar {
-  width: 0px;
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.5);
 }
 
 /* Seçim Rengi */
@@ -43,7 +58,7 @@ body {
 }
 
 /* Unicorn Studio Filigran Temizliği */
-[data-us-project] + div, 
+[data-us-project]+div,
 .unicorn-studio-watermark,
 a[href*="unicorn.studio"] {
   display: none !important;
@@ -78,13 +93,14 @@ a[href*="unicorn.studio"] {
 iframe[src*="unicorn.studio"],
 [class*="unicorn-studio"] a,
 .unicorn-studio-watermark {
-    display: none !important;
-    pointer-events: none !important;
+  display: none !important;
+  pointer-events: none !important;
 }
 
 /* Canvas'ın alt kısmını maskeleyen div için ekstra güvenlik */
 .bg-nox-black {
-    background-color: #020202 !important; /* Temanla aynı renk olduğundan emin ol */
+  background-color: #020202 !important;
+  /* Temanla aynı renk olduğundan emin ol */
 }
 
 @theme inline {
@@ -201,6 +217,7 @@ iframe[src*="unicorn.studio"],
   * {
     @apply border-border outline-ring/50;
   }
+
   body {
     @apply bg-background text-foreground;
   }

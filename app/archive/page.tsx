@@ -52,7 +52,7 @@ export default function ArchivePage() {
             Vaulted <span className="serif-italic text-white/60 lowercase font-normal">Production Runs</span>
           </h1>
           <p className="text-sm text-white/60 max-w-xl leading-relaxed">
-            Every numbered NOXIO series is produced in strict small batches. Join the restock alert
+            Every numbered B-RAN series is produced in strict small batches. Join the restock alert
             protocol to get 24-hour early access when a vaulted mold returns for Batch 02.
           </p>
         </div>

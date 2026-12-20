@@ -166,7 +166,7 @@ export default function AdminPage() {
             <div className="space-y-2 text-center">
               <Lock className="w-8 h-8 text-white/60 mx-auto" />
               <span className="font-mono text-[10px] uppercase tracking-[0.45em] text-white/45 block">
-                NOXIO / Operator_Console
+                B-RAN / Operator_Console
               </span>
               <h1 className="font-display text-2xl font-semibold uppercase tracking-tight">
                 Admin Access

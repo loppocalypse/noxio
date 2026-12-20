@@ -54,12 +54,12 @@ export default function Pricing() {
   return (
     <section ref={sectionRef} className="relative py-20 md:py-40 bg-nox-black cv-auto">
       <div className="max-w-[1500px] mx-auto text-center mb-14 md:mb-24 px-5 sm:px-6">
-        <span className="font-mono text-[11px] font-bold text-white/45 uppercase tracking-[0.5em] sm:tracking-[0.7em]">
+        <span className="font-mono text-[11px] font-bold text-white/65 uppercase tracking-[0.5em] sm:tracking-[0.7em]">
           Active_Drops
         </span>
         <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight uppercase mt-4 sm:mt-6 text-white leading-tight">
           Limited{" "}
-          <span className="serif-italic text-white/65 lowercase font-normal text-4xl sm:text-5xl md:text-6xl">
+          <span className="serif-italic text-white/75 lowercase font-normal text-4xl sm:text-5xl md:text-6xl">
             Production Series
           </span>
         </h2>
@@ -184,9 +184,8 @@ const Card = ({
 
       {/* Pre-warmed full-quality GLSL WebGL effect: hover on desktop, scroll-focus on mobile */}
       <div
-        className={`h-full w-full absolute inset-0 transition-opacity duration-500 pointer-events-none ${
-          isActive ? "opacity-100" : "opacity-0"
-        }`}
+        className={`h-full w-full absolute inset-0 transition-opacity duration-500 pointer-events-none ${isActive ? "opacity-100" : "opacity-0"
+          }`}
       >
         {prewarm && (
           <CanvasRevealEffect

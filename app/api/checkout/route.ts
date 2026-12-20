@@ -131,7 +131,7 @@ export async function POST(req: NextRequest) {
       currency: "eur",
       automatic_payment_methods: { enabled: true },
       receipt_email: customer.email || undefined,
-      description: `NOXIO Order ${orderRef}`,
+      description: `B-RAN Order ${orderRef}`,
       metadata: {
         orderRef,
         shippingMethod,

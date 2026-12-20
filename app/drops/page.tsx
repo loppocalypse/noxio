@@ -6,6 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { ArrowUpRight, Search, SlidersHorizontal, ShoppingBag } from "lucide-react";
 import Navbar from "@/app/_components/Navbar";
 import Footer from "@/app/_components/Footer";
+import ProductBlueprintPreview from "@/app/_components/ProductBlueprintPreview";
 import { useCart } from "@/app/_components/CartProvider";
 import { PRODUCTS, type FabricationProcess, type ProductCategory } from "@/lib/catalog";
 
@@ -195,20 +196,16 @@ function DropsCatalogContent() {
                     </span>
                   </div>
 
-                  {/* Stylized Geometric Blueprint Preview */}
-                  <div className="h-36 flex items-center justify-center relative">
-                    <div
-                      className="w-24 h-24 border border-white/20 rotate-45 group-hover:rotate-90 transition-transform duration-700 flex items-center justify-center"
-                      style={{
-                        boxShadow: `0 0 40px ${defaultColor.accentHex ?? "#ffffff"}22`,
-                      }}
-                    >
-                      <div
-                        className="w-12 h-12 border border-white/40 -rotate-45"
-                        style={{ backgroundColor: defaultColor.hex }}
-                      />
-                    </div>
-                    <span className="font-mono absolute bottom-0 right-0 text-[10px] uppercase tracking-[0.22em] text-white/45 group-hover:text-white flex items-center gap-1 transition-colors">
+                  {/* Technical Isometric CAD Blueprint / Product Photo */}
+                  <div className="relative">
+                    <ProductBlueprintPreview
+                      meshType={product.meshType}
+                      primaryHex={defaultColor.hex}
+                      accentHex={defaultColor.accentHex}
+                      image={product.image}
+                      alt={product.name}
+                    />
+                    <span className="font-mono absolute bottom-0 right-0 text-[10px] uppercase tracking-[0.22em] text-white/60 group-hover:text-white flex items-center gap-1 transition-colors z-20">
                       Inspect 3D <ArrowUpRight className="w-3.5 h-3.5" />
                     </span>
                   </div>
